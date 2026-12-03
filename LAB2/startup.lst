@@ -1,0 +1,57 @@
+
+startup.bin: formato do arquivo binary
+
+
+Desmontagem da seção .data:
+
+00000000 <.data>:
+   0:	e59f0098 	ldr	r0, [pc, #152]	@ 0xa0
+   4:	e59f1098 	ldr	r1, [pc, #152]	@ 0xa4
+   8:	e5902000 	ldr	r2, [r0]
+   c:	e1822001 	orr	r2, r2, r1
+  10:	e5802000 	str	r2, [r0]
+  14:	e59f008c 	ldr	r0, [pc, #140]	@ 0xa8
+  18:	e59f108c 	ldr	r1, [pc, #140]	@ 0xac
+  1c:	e5801048 	str	r1, [r0, #72]	@ 0x48
+  20:	e5902034 	ldr	r2, [r0, #52]	@ 0x34
+  24:	e3120010 	tst	r2, #16
+  28:	1afffffc 	bne	0x20
+  2c:	e59f107c 	ldr	r1, [pc, #124]	@ 0xb0
+  30:	e5801048 	str	r1, [r0, #72]	@ 0x48
+  34:	e5902034 	ldr	r2, [r0, #52]	@ 0x34
+  38:	e3120010 	tst	r2, #16
+  3c:	1afffffc 	bne	0x34
+  40:	e3a01007 	mov	r1, #7
+  44:	e59f0068 	ldr	r0, [pc, #104]	@ 0xb4
+  48:	e5801000 	str	r1, [r0]
+  4c:	e59f0064 	ldr	r0, [pc, #100]	@ 0xb8
+  50:	e5801000 	str	r1, [r0]
+  54:	e59f0060 	ldr	r0, [pc, #96]	@ 0xbc
+  58:	e5801000 	str	r1, [r0]
+  5c:	e59f005c 	ldr	r0, [pc, #92]	@ 0xc0
+  60:	e5801000 	str	r1, [r0]
+  64:	e59f0058 	ldr	r0, [pc, #88]	@ 0xc4
+  68:	e3a0561e 	mov	r5, #31457280	@ 0x1e00000
+  6c:	e5901134 	ldr	r1, [r0, #308]	@ 0x134
+  70:	e1c11005 	bic	r1, r1, r5
+  74:	e5801134 	str	r1, [r0, #308]	@ 0x134
+  78:	e3a04000 	mov	r4, #0
+  7c:	e5805190 	str	r5, [r0, #400]	@ 0x190
+  80:	e1a01a84 	lsl	r1, r4, #21
+  84:	e5801194 	str	r1, [r0, #404]	@ 0x194
+  88:	e3a02606 	mov	r2, #6291456	@ 0x600000
+  8c:	e2522001 	subs	r2, r2, #1
+  90:	1afffffd 	bne	0x8c
+  94:	e2844001 	add	r4, r4, #1
+  98:	e204400f 	and	r4, r4, #15
+  9c:	eafffff6 	b	0x7c
+  a0:	44e000ac 	strbtmi	r0, [r0], #172	@ 0xac
+  a4:	00040002 	andeq	r0, r4, r2
+  a8:	44e35000 	strbtmi	r5, [r3], #0
+  ac:	0000aaaa 	andeq	sl, r0, sl, lsr #21
+  b0:	00005555 	andeq	r5, r0, r5, asr r5
+  b4:	44e10854 	strbtmi	r0, [r1], #2132	@ 0x854
+  b8:	44e10858 	strbtmi	r0, [r1], #2136	@ 0x858
+  bc:	44e1085c 	strbtmi	r0, [r1], #2140	@ 0x85c
+  c0:	44e10860 	strbtmi	r0, [r1], #2144	@ 0x860
+  c4:	4804c000 	stmdami	r4, {lr, pc}

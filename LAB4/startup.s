@@ -315,7 +315,7 @@ _start:
     ldr r1, =RTC_BASE
     ldr r5, [r1, #RTC_MONTHS]
 
-    /* BCD para decimal */
+        /* BCD para decimal */
     and r4, r5, #0x0F
     mov r5, r5, LSR #4
     and r5, r5, #0x0F
@@ -324,8 +324,29 @@ _start:
     mul r5, r6, r5
     add r5, r5, r4
 
+    /* Verifica se o mes esta entre 1 e 12 */
+    cmp r5, #1
+    blt .invalid_month
+
+    cmp r5, #12
+    bgt .invalid_month
+
     /* Indice da tabela: mes - 1 */
     sub r5, r5, #1
+
+    ldr r6, =month_table
+    ldr r0, [r6, r5, LSL #2]
+    bl .print_string
+
+    b .print_year
+
+.invalid_month:
+
+    ldr r0, =invalid_month_text
+    bl .print_string
+        .asciz "Mes invalido"
+
+.print_year:
 
     ldr r6, =month_table
     ldr r0, [r6, r5, LSL #2]
@@ -415,7 +436,7 @@ _start:
 
     orr r0, r0, r3
 
-    ldr r1, =newline
+    ldr r0, =newline
     bl .print_string
 
     ldmfd sp!, {r1-r3,pc}
